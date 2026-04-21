@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sterling & Rowe Realty</title>
+  <meta name="description" content="Sterling & Rowe Realty — a refined real estate website with a fresh split-layout design." />
+  <style>
+    :root{
+      --bg:#f7f2ec;
+      --surface:#fffdf9;
+      --surface-2:#f0e7dc;
+      --text:#1f1a17;
+      --muted:#6c6158;
+      --line:rgba(31,26,23,.10);
+      --accent:#8e6442;
+      --accent-2:#d0a06d;
+      --shadow:0 18px 48px rgba(34,25,18,.10);
+      --radius:26px;
+      --max:1280px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      padding:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(142,100,66,.14), transparent 22%),
+        linear-gradient(180deg, #f9f4ee 0%, #f3ece4 100%);
+      overflow-x:hidden;
+      line-height:1.65;
+    }
+
+    a{color:inherit; text-decoration:none}
+    h1,h2,h3,p{margin:0}
+    img{max-width:100%; display:block}
+
+    .shell{
+      display:grid;
+      grid-template-columns:1fr 300px;
+      min-height:100vh;
+      align-items:start;
+    }
+
+    .sidebar{
+      position:sticky;
+      top:0;
+      height:100vh;
+      padding:26px;
+      border-left:1px solid rgba(31,26,23,.08);
+      background:rgba(255,253,249,.72);
+      backdrop-filter:blur(14px);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:24px;
+      grid-column:2;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      font-weight:800;
+      letter-spacing:-.05em;
+    }
+    .mark{
+      width:52px;
+      height:52px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow:0 12px 28px rgba(142,100,66,.18);
+      flex:0 0 auto;
+    }
+    .brand small{
+      display:block;
+      margin-top:2px;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+
+    .side-copy{display:grid; gap:12px}
+    .side-copy p{color:var(--muted)}
+    .side-nav{display:grid; gap:8px; margin-top:10px}
+    .side-nav a{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:13px 14px;
+      border-radius:16px;
+      border:1px solid transparent;
+      color:var(--muted);
+      font-weight:700;
+      background:transparent;
+      transition:.18s ease;
+    }
+    .side-nav a:hover,.side-nav a.active{
+      background:rgba(255,255,255,.78);
+      border-color:var(--line);
+      color:var(--text);
+      transform:translateX(2px);
+    }
+    .side-footer{
+      display:grid;
+      gap:14px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .mini-stat{
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.72);
+      border:1px solid var(--line);
+    }
+    .mini-stat strong{display:block; color:var(--accent); font-size:1.2rem}
+
+    .main{
+      min-width:0;
+      grid-column:1;
+      padding-top:0;
+      margin-top:0;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:40;
+      display:none;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:16px;
+      background:rgba(247,242,236,.82);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(31,26,23,.08);
+    }
+    .menu-btn{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.72);
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+    }
+    .burger{width:18px; height:14px; position:relative; display:block}
+    .burger span{position:absolute; left:0; right:0; height:2px; border-radius:999px; background:var(--text)}
+    .burger span:nth-child(1){top:0}
+    .burger span:nth-child(2){top:6px}
+    .burger span:nth-child(3){bottom:0}
+
+    .mobile-menu{
+      display:none;
+      padding:0 16px 16px;
+      background:rgba(247,242,236,.82);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(31,26,23,.08);
+    }
+    .mobile-menu.open{display:grid; gap:10px}
+    .mobile-menu a{
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(255,255,255,.78);
+      border:1px solid var(--line);
+      font-weight:700;
+    }
+
+    .page{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+      padding:0 0 42px;
+    }
+
+    .page > *:first-child{margin-top:0 !important;}
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:22px;
+      align-items:stretch;
+      padding:0 0 30px;
+      margin-top:0;
+    }
+    .hero-copy,
+    .hero-visual,
+    .panel,
+    .card,
+    .callout{
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      background:rgba(255,255,255,.72);
+      backdrop-filter:blur(10px);
+    }
+    .hero-copy{
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:24px;
+      min-height:640px;
+    }
+    .eyebrow{
+      display:inline-flex;
+      width:fit-content;
+      gap:10px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(142,100,66,.10);
+      border:1px solid rgba(142,100,66,.16);
+      color:var(--accent);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:.74rem;
+      font-weight:800;
+    }
+    .eyebrow::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--accent)}
+    h1{
+      font-size:clamp(3rem, 7vw, 6rem);
+      line-height:.92;
+      letter-spacing:-.08em;
+      font-weight:600;
+      text-wrap:balance;
+      max-width:11ch;
+    }
+    h2{
+      font-size:clamp(1.9rem, 3.9vw, 3.2rem);
+      line-height:1;
+      letter-spacing:-.06em;
+      font-weight:600;
+      text-wrap:balance;
+    }
+    h3{font-size:1.08rem; line-height:1.15; font-weight:750}
+    p.lead{font-size:1.06rem; color:var(--muted); max-width:56ch}
+
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 20px;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:700;
+      white-space:nowrap;
+      cursor:pointer;
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff}
+    .btn.secondary{background:rgba(255,255,255,.75); border-color:var(--line)}
+
+    .hero-mosaic{
+      display:grid;
+      grid-template-rows:1.3fr .7fr;
+      gap:14px;
+      min-height:640px;
+    }
+    .big-shot,
+    .small-shot{
+      position:relative;
+      overflow:hidden;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      background-size:cover;
+      background-position:center;
+    }
+    .big-shot{
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,.4)),
+        url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80');
+    }
+    .small-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .small-shot.one{background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80')}
+    .small-shot.two{background-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80')}
+    .shot-label{
+      position:absolute;
+      left:16px;
+      bottom:16px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.84);
+      color:var(--text);
+      font-size:.86rem;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.55);
+    }
+    .hero-meta{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .meta-box{
+      padding:16px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.68);
+    }
+    .meta-box strong{display:block; color:var(--accent); font-size:1.15rem}
+    .meta-box span{display:block; color:var(--muted); font-size:.92rem}
+
+    .section{
+      padding:26px 0 0;
+    }
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:16px;
+      margin:18px 0 18px;
+    }
+    .section-head p{color:var(--muted); max-width:56ch}
+
+    .dashboard{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px;
+    }
+
+    .card{
+      padding:24px;
+    }
+
+    .timeline{
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+    .timeline-item{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:14px;
+      align-items:flex-start;
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.68);
+      border:1px solid var(--line);
+    }
+    .timeline-item .num{
+      width:36px;
+      height:36px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(142,100,66,.12);
+      color:var(--accent);
+      font-weight:800;
+      flex:0 0 auto;
+    }
+    .timeline-item p{color:var(--muted); margin-top:4px}
+
+    .listing-grid{
+      display:grid;
+      grid-template-columns:repeat(12, 1fr);
+      gap:16px;
+    }
+    .listing{
+      min-height:340px;
+      border-radius:28px;
+      overflow:hidden;
+      position:relative;
+      display:flex;
+      align-items:end;
+      padding:22px;
+      color:#fff;
+      background-size:cover;
+      background-position:center;
+      box-shadow:var(--shadow);
+    }
+    .listing::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.08));
+    }
+    .listing .inner{position:relative; z-index:2; max-width:38ch}
+    .listing .title{font-size:1.65rem; line-height:1.05; letter-spacing:-.04em; margin-top:10px}
+    .listing .price{margin-top:8px; font-weight:700; color:rgba(255,255,255,.88)}
+    .tag-row{display:flex; flex-wrap:wrap; gap:8px}
+    .tag{
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.2);
+      backdrop-filter:blur(8px);
+      font-size:.84rem;
+      font-weight:700;
+    }
+    .listing.wide{grid-column:span 7; min-height:420px}
+    .listing.tall{grid-column:span 5; min-height:420px}
+    .listing.small{grid-column:span 4}
+    .l1{background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80')}
+    .l2{background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80')}
+    .l3{background-image:url('https://images.unsplash.com/photo-1502672023488-70e25813eb80?auto=format&fit=crop&w=1600&q=80')}
+
+    .grid-two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+    }
+    .feature-image,
+    .about-image,
+    .contact-image{
+      min-height:500px;
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+    .feature-image{
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.38)),
+        url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1400&q=80');
+    }
+    .about-image{
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.36)),
+        url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=80');
+    }
+    .contact-image{
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.36)),
+        url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=80');
+    }
+    .floating-card{
+      position:absolute;
+      left:18px;
+      right:18px;
+      bottom:18px;
+      padding:16px 18px;
+      border-radius:20px;
+      background:rgba(255,253,249,.88);
+      border:1px solid rgba(255,255,255,.7);
+      backdrop-filter:blur(12px);
+    }
+    .floating-card p{color:var(--muted); margin-top:6px}
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .stat{
+      padding:18px;
+      border-radius:20px;
+      background:rgba(255,255,255,.72);
+      border:1px solid var(--line);
+      text-align:left;
+    }
+    .stat strong{display:block; font-size:1.3rem; color:var(--accent)}
+    .stat span{display:block; color:var(--muted); font-size:.92rem}
+
+    .agents{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .agent{
+      padding:22px;
+      background:rgba(255,255,255,.72);
+      border:1px solid var(--line);
+      border-radius:24px;
+    }
+    .agent p{color:var(--muted); margin-top:10px}
+
+    .callout{
+      padding:30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+      background:linear-gradient(135deg, rgba(142,100,66,.10), rgba(255,255,255,.65));
+    }
+    .callout p{color:var(--muted); margin-top:8px}
+
+    .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch}
+    .contact-card{padding:26px}
+    .form{display:grid; gap:12px; margin-top:16px}
+    .form input,.form textarea{
+      width:100%;
+      padding:14px 16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.8);
+      color:var(--text);
+      outline:none;
+      font:inherit;
+    }
+    .form textarea{min-height:150px; resize:vertical}
+
+    .footer{
+      padding:30px 0 44px;
+      color:var(--muted);
+    }
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+    }
+
+    .toast{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(31,26,23,.96);
+      color:#fff;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.08);
+      opacity:0;
+      transform:translateY(12px);
+      pointer-events:none;
+      transition:.2s ease;
+    }
+    .toast.show{opacity:1; transform:translateY(0)}
+
+    @media (max-width: 1120px){
+      .shell{grid-template-columns:1fr}
+      .sidebar{display:none}
+      .topbar{display:flex}
+      .hero,.dashboard,.grid-two,.contact-grid{grid-template-columns:1fr}
+      .hero-copy{min-height:auto}
+      .hero-mosaic{min-height:520px}
+      .stats,.agents{grid-template-columns:repeat(2,1fr)}
+      .section-head{flex-direction:column; align-items:flex-start}
+      .listing.wide,.listing.tall,.listing.small{grid-column:span 12}
+    }
+    @media (max-width: 760px){
+      .page{width:min(var(--max), calc(100% - 28px)); padding-top:0}
+      .stats,.agents,.hero-meta,.small-grid{grid-template-columns:1fr}
+      .listing{min-height:320px}
+      .hero-mosaic{min-height:420px}
+      .feature-image,.about-image,.contact-image{min-height:420px}
+      .callout{padding:24px}
+      .card{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="home">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="#home" aria-label="Sterling and Rowe home">
+          <div class="mark">S&</div>
+          <span>
+            Sterling & Rowe
+            <small>Luxury real estate</small>
+          </span>
+        </a>
+
+        <div class="side-copy" style="margin-top:22px;">
+          <span class="eyebrow">Curated by design</span>
+          <p>Reframed with a new layout: a side rail, a split hero, and modular content blocks that feel more architectural.</p>
+        </div>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <a href="#properties">Properties <span>01</span></a>
+          <a href="#buy">Buy <span>02</span></a>
+          <a href="#sell">Sell <span>03</span></a>
+          <a href="#agents">Agents <span>04</span></a>
+          <a href="#about">About <span>05</span></a>
+          <a href="#contact">Contact <span>06</span></a>
+        </nav>
+      </div>
+
+      <div class="side-footer">
+        <div class="mini-stat"><strong>Private tours</strong><span>By appointment only</span></div>
+        <div class="mini-stat"><strong>18 markets</strong><span>Urban, coastal, and estate homes</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <a class="brand" href="#home" aria-label="Sterling and Rowe home">
+          <div class="mark">S&</div>
+          <span>Sterling & Rowe</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <span class="burger"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#properties">Properties</a>
+        <a href="#buy">Buy</a>
+        <a href="#sell">Sell</a>
+        <a href="#agents">Agents</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="page">
+        <section class="hero">
+          <div class="hero-copy">
+            <div>
+              <span class="eyebrow">Luxury real estate</span>
+              <div style="height:14px"></div>
+              <h1>A completely different layout for a more architectural feel.</h1>
+              <div style="height:16px"></div>
+              <p class="lead">This version moves away from stacked sections and uses a side navigation rail, a split-screen hero, and mixed-size cards for a stronger visual hierarchy.</p>
+            </div>
+
+            <div>
+              <div class="hero-actions">
+                <a class="btn primary" href="#properties">Browse listings</a>
+                <a class="btn secondary" href="#contact">Private inquiry</a>
+              </div>
+              <div style="height:18px"></div>
+              <div class="hero-meta">
+                <div class="meta-box"><strong>120+</strong><span>Curated listings</span></div>
+                <div class="meta-box"><strong>18</strong><span>Cities served</span></div>
+                <div class="meta-box"><strong>97%</strong><span>Client satisfaction</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-mosaic" aria-label="Luxury home collage">
+            <div class="big-shot">
+              <div class="shot-label">Private estate</div>
+            </div>
+            <div class="small-grid">
+              <div class="small-shot one">
+                <div class="shot-label">Penthouse</div>
+              </div>
+              <div class="small-shot two">
+                <div class="shot-label">Waterfront villa</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="properties" class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Properties</span>
+              <div style="height:10px"></div>
+              <h2>Mixed-size listings create a more dynamic grid.</h2>
+            </div>
+            <p>Instead of a linear row of cards, the listings are arranged to feel more like an editorial spread.</p>
+          </div>
+
+          <div class="listing-grid">
+            <article class="listing wide l1">
+              <div class="inner">
+                <div class="tag-row"><span class="tag">5 Beds</span><span class="tag">6 Baths</span><span class="tag">4,800 sq ft</span></div>
+                <div class="title">Modern Hillside Estate</div>
+                <div class="price">$3.2M · Los Angeles</div>
+                <a class="btn secondary" href="#contact" style="margin-top:16px">Request private tour</a>
+              </div>
+            </article>
+
+            <article class="listing tall l2">
+              <div class="inner">
+                <div class="tag-row"><span class="tag">3 Beds</span><span class="tag">Penthouse</span></div>
+                <div class="title">Skyline Penthouse</div>
+                <div class="price">$2.1M · New York</div>
+                <a class="btn secondary" href="#contact" style="margin-top:16px">Request private tour</a>
+              </div>
+            </article>
+
+            <article class="listing small l3">
+              <div class="inner">
+                <div class="tag-row"><span class="tag">6 Beds</span><span class="tag">Waterfront</span></div>
+                <div class="title">Coastal Villa Retreat</div>
+                <div class="price">$5.8M · Miami</div>
+                <a class="btn secondary" href="#contact" style="margin-top:16px">Request private tour</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="featured" class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Featured property</span>
+              <div style="height:10px"></div>
+              <h2>One home, presented like a cover image with supporting details.</h2>
+            </div>
+            <p>A split content block keeps the page varied and prevents the layout from feeling repetitive.</p>
+          </div>
+
+          <div class="grid-two">
+            <div class="feature-image">
+              <div class="floating-card">
+                <strong>Waterfront Villa</strong>
+                <p>Private shoreline, expansive glazing, and a calm interior palette.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Property summary</h3>
+              <p style="color:var(--muted); margin-top:10px">A refined residence with clean architecture and a discreet client experience from first inquiry to closing.</p>
+              <div class="timeline">
+                <div class="timeline-item"><div class="num">1</div><div><strong>Price</strong><p>$5.8M · Miami</p></div></div>
+                <div class="timeline-item"><div class="num">2</div><div><strong>Highlights</strong><p>Private dock, spa pool, chef’s kitchen</p></div></div>
+                <div class="timeline-item"><div class="num">3</div><div><strong>Access</strong><p>Private viewing by appointment only</p></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="buy" class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Buy</span>
+              <div style="height:10px"></div>
+              <h2>A guided process, broken into clear steps.</h2>
+            </div>
+            <p>The steps are displayed as a clean dashboard rather than a long paragraph block.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>01</strong><span>Define criteria</span></div>
+            <div class="stat"><strong>02</strong><span>Curate shortlist</span></div>
+            <div class="stat"><strong>03</strong><span>Schedule tours</span></div>
+            <div class="stat"><strong>04</strong><span>Negotiate confidently</span></div>
+          </div>
+        </section>
+
+        <section id="sell" class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Sell</span>
+              <div style="height:10px"></div>
+              <h2>Seller marketing with a softer, cleaner presentation.</h2>
+            </div>
+            <p>This section pairs an information card with a large image so the content breathes more.</p>
+          </div>
+          <div class="grid-two">
+            <div class="card">
+              <h3>Elevated presentation</h3>
+              <p style="color:var(--muted); margin-top:10px">Editorial photography, polished copy, and a private showing process help the listing feel exceptional.</p>
+              <div class="timeline">
+                <div class="timeline-item"><div class="num">◌</div><div><strong>Photography-first</strong><p>Strong visuals lead every listing.</p></div></div>
+                <div class="timeline-item"><div class="num">◌</div><div><strong>Targeted exposure</strong><p>Reach the right audience quietly and effectively.</p></div></div>
+                <div class="timeline-item"><div class="num">◌</div><div><strong>Private showings</strong><p>Curated tours for serious buyers only.</p></div></div>
+              </div>
+            </div>
+            <div class="about-image">
+              <div class="floating-card">
+                <strong>Recent sale</strong>
+                <p>Sold off-market in 19 days with multiple qualified offers.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="agents" class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Agents</span>
+              <div style="height:10px"></div>
+              <h2>Advisor profiles in a compact card trio.</h2>
+            </div>
+            <p>Profiles are simplified to match the new layout language and keep attention on the names.</p>
+          </div>
+          <div class="agents">
+            <div class="agent"><h3>Elena Sterling</h3><p>Luxury buyer representation, private client advisory, and relocation strategy.</p></div>
+            <div class="agent"><h3>Rowan Rowe</h3><p>High-value seller listings, market positioning, and negotiation support.</p></div>
+            <div class="agent"><h3>Adrian Vale</h3><p>New developments, off-market opportunities, and executive client care.</p></div>
+          </div>
+        </section>
+
+        <section id="about" class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">About</span>
+              <div style="height:10px"></div>
+              <h2>A more open composition, with image and copy split apart.</h2>
+            </div>
+            <p>The brand story now sits in a balanced two-column format with a stronger editorial rhythm.</p>
+          </div>
+          <div class="grid-two">
+            <div class="about-image" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80')">
+              <div class="floating-card">
+                <strong>Brand philosophy</strong>
+                <p>Quiet luxury, thoughtful service, and homes with architectural identity.</p>
+              </div>
+            </div>
+            <div class="card">
+              <p style="color:var(--muted)">Sterling & Rowe represents clients who value privacy, professionalism, and a refined process from first inquiry to closing.</p>
+              <div class="timeline">
+                <div class="timeline-item"><div class="num">A</div><div><strong>Curated over crowded</strong><p>Only the most relevant homes are surfaced.</p></div></div>
+                <div class="timeline-item"><div class="num">B</div><div><strong>Quiet over loud</strong><p>The presentation stays elegant and restrained.</p></div></div>
+                <div class="timeline-item"><div class="num">C</div><div><strong>Process over pressure</strong><p>Clear guidance with a calm pace.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="callout">
+            <div>
+              <span class="eyebrow">Begin your search</span>
+              <div style="height:10px"></div>
+              <h2>Start with a private conversation.</h2>
+              <p>Share your goals and we will assemble a curated shortlist.</p>
+            </div>
+            <a class="btn primary" href="#contact">Contact the team</a>
+          </div>
+        </section>
+
+        <section id="contact" class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Contact</span>
+              <div style="height:10px"></div>
+              <h2>Private inquiries, scheduled tours, and seller consultations.</h2>
+            </div>
+            <p>The contact section uses a clean split layout to keep the form distinct from the supporting image.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="card contact-card">
+              <h3>Send an inquiry</h3>
+              <form class="form" onsubmit="event.preventDefault(); showToast('Your message has been sent.');">
+                <input type="text" placeholder="Your name" required />
+                <input type="email" placeholder="Email address" required />
+                <textarea placeholder="Tell us about your search or property..."></textarea>
+                <button class="btn primary" type="submit">Begin your search</button>
+              </form>
+            </div>
+            <div class="contact-image">
+              <div class="floating-card">
+                <strong>Sterling & Rowe Realty</strong>
+                <p>Luxury properties, discreet service, and refined guidance.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-row">
+            <div class="brand">
+              <div class="mark">S&</div>
+              <span>
+                Sterling & Rowe
+                <small>Luxury real estate</small>
+              </span>
+            </div>
+            <div>Properties · Buy · Sell · Agents · About · Contact</div>
+            <div>© 2026 Sterling & Rowe Realty</div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Message sent</div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = document.querySelectorAll('.side-nav a, .mobile-menu a');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    function showToast(message){
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    const sections = ['properties','buy','sell','agents','about','contact'];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const id = entry.target.id;
+          document.querySelectorAll('.side-nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+        }
+      });
+    }, { rootMargin:'-45% 0px -45% 0px', threshold:0.1 });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if(el) observer.observe(el);
+    });
+  </script>
+</body>
+</html>
